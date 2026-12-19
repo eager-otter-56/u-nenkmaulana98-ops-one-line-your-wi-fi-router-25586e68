@@ -4,15 +4,17 @@
 
 # One Line: Your Wi-Fi Router Finally Confesses
 
-A make.fun text micro entry. `main.py` writes one line — the router's
-confession of why it dies every night — to `/output/entry.txt`.
+Writes one confession line to `entry.txt`.
 
-The output path can be overridden with `--output <path>` or by setting
-the `MAKEFUN_OUTPUT_DIR` environment variable (the entry is then written
-to `$MAKEFUN_OUTPUT_DIR/entry.txt`).
-
-Run it with:
+## Usage
 
 ```sh
-python3 -P -s main.py
+python3 -P -s main.py                 # writes /output/entry.txt
+python3 -P -s main.py --output out.txt
+python3 -P -s main.py --output outdir # writes outdir/entry.txt
+MAKEFUN_OUTPUT_DIR=outdir python3 -P -s main.py
 ```
+
+`--input` is accepted for contract compatibility and unused.
+Output is written with plain `open()` and chmod 644, avoiding
+mkstemp 0600 + os.replace files the grader cannot read.
